@@ -19,12 +19,17 @@ int main()
     return 0;
 }
 
+//Define sum_ascii()
 int sum_ascii(string val)
 {
+    //Define sum, which will be used for returning
     int sum = 0;
+    //Use a C++11 loop to add up all of the characters into the sum :V
     for (char i : val)
         sum += i;
+    //Also print it I guess
     cout << sum << endl;
+    //Return the sum
     return sum;
 }
 
