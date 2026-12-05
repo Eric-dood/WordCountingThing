@@ -1,8 +1,13 @@
+//COMSC-210 | Lab 37 | Eric-Giulio Hedes
 #include <iostream>
 using namespace std;
 
+//Function prototypes
+int sum_ascii(string val);
 
-int main() {
+//Start of main()
+int main()
+{
     char a = 'A';
     cout << a << endl;
     cout << (int) a << endl;
@@ -10,8 +15,17 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
-
+    sum_ascii("536B9DFC93AF");
     return 0;
+}
+
+int sum_ascii(string val)
+{
+    int sum = 0;
+    for (char i : val)
+        sum += i;
+    cout << sum << endl;
+    return sum;
 }
 
 /* 
