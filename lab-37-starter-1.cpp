@@ -1,10 +1,12 @@
 //COMSC-210 | Lab 37 | Eric-Giulio Hedes
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 //Function prototypes
-int sum_ascii(string val, bool canPrint = false);
+int gen_hash_index(string val, bool canPrint = false);
 
 //Start of main()
 int main()
@@ -21,7 +23,7 @@ int main()
     {
         //And do a while loop to add up all of the data sums
         while (getline(data, dataLine))
-            totalSum += sum_ascii(dataLine);
+            totalSum += gen_hash_index(dataLine);
         //Print the total sum
         cout << "Total sum of data: " << totalSum << endl;
     }
@@ -35,8 +37,10 @@ int main()
 }
 
 //Define sum_ascii()
-int sum_ascii(string val, bool canPrint)
+int gen_hash_index(string val, bool canPrint)
 {
+    map<int, list<int>> hash_table;
+
     //Define sum, which will be used for returning
     int sum = 0;
     //Use a C++11 loop to add up all of the characters into the sum :V
