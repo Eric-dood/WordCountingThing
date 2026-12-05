@@ -1,26 +1,41 @@
 //COMSC-210 | Lab 37 | Eric-Giulio Hedes
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 //Function prototypes
-int sum_ascii(string val);
+int sum_ascii(string val, bool canPrint = false);
 
 //Start of main()
 int main()
 {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
+    //Initialize the primary values
+    int totalSum = 0;
+    string dataLine;
+    //Open "lab-37-data-3.txt" by using ifstream
+    string filename = "lab-37-data-3.txt";
+    ifstream data(filename);
     
-    sum_ascii("536B9DFC93AF");
+    //Check if the data exists
+    if (data.good())
+    {
+        //And do a while loop to add up all of the data sums
+        while (getline(data, dataLine))
+            totalSum += sum_ascii(dataLine);
+        //Print the total sum
+        cout << "Total sum of data: " << totalSum << endl;
+    }
+    else //Otherwise print an error message
+    {
+        cout << "ERROR: File " << filename << " not found!" << endl;
+        return 1;
+    }
+
     return 0;
 }
 
 //Define sum_ascii()
-int sum_ascii(string val)
+int sum_ascii(string val, bool canPrint)
 {
     //Define sum, which will be used for returning
     int sum = 0;
@@ -28,15 +43,7 @@ int sum_ascii(string val)
     for (char i : val)
         sum += i;
     //Also print it I guess
-    cout << sum << endl;
+    if (canPrint) cout << sum << endl;
     //Return the sum
     return sum;
 }
-
-/* 
-These targets are present in the dataset and can be used for testing:
-536B9DFC93AF
-1DA9D64D02A0
-666D109AA22E
-E1D2665B21EA
-*/
