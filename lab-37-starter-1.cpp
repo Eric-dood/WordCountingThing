@@ -12,6 +12,7 @@ int gen_hash_index(string val, bool canPrint = false);
 int main()
 {
     //Initialize the primary values
+    map<int, list<char>> hash_table;
     int totalSum = 0;
     string dataLine;
     //Open "lab-37-data-3.txt" by using ifstream
@@ -39,8 +40,6 @@ int main()
 //Define sum_ascii()
 int gen_hash_index(string val, bool canPrint)
 {
-    map<int, list<int>> hash_table;
-
     //Define sum, which will be used for returning
     int sum = 0;
     //Use a C++11 loop to add up all of the characters into the sum :V
