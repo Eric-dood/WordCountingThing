@@ -12,7 +12,7 @@ int gen_hash_index(string val, bool canPrint = false);
 int main()
 {
     //Initialize the primary values
-    map<int, list<char>> hash_table;
+    map<int, list<string>> hash_table;
     int totalSum = 0;
     string dataLine;
     //Open "lab-37-data-3.txt" by using ifstream
@@ -24,7 +24,12 @@ int main()
     {
         //And do a while loop to add up all of the data sums
         while (getline(data, dataLine))
-            totalSum += gen_hash_index(dataLine);
+        {
+            //the index will be based on the hash index of the data line
+            int ind = gen_hash_index(dataLine);
+            hash_table[ind].push_back(dataLine);
+        }
+
         //Print the total sum
         cout << "Total sum of data: " << totalSum << endl;
     }
