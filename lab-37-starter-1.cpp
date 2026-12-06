@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <map>
+#include <string>
 #include <list>
 using namespace std;
 
@@ -29,18 +30,22 @@ int main()
             int ind = gen_hash_index(dataLine);
             hash_table[ind].push_back(dataLine);
         }
+        
+        //Close the file
+        data.close();
 
         //Print the first 100 elements
-        if (count < 100)
+        for (const auto& i : hash_table)
         {
-            for (auto& i : hash_table)
-            {
-                cout << "Index " << i.first << ": ";
-                for (const auto j : i.second)
-                    cout << j << " ";
-                cout << endl;
-                count++;
-            }
+            //If the count is bigger than 100, quit the loop
+            if (++count >= 100) break;
+            //Print the index by using i.first
+            cout << "Index " << i.first << ": ";
+            //Also print the contents by using i.second and a for loop
+            for (const auto& j : i.second)
+                cout << j << " ";
+            //Leave some extra space
+            cout << endl;
         }
     }
     else //Otherwise print an error message
