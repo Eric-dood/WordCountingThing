@@ -13,8 +13,8 @@ int main()
 {
     //Initialize the primary values
     map<int, list<string>> hash_table;
-    int totalSum = 0;
     string dataLine;
+    int count = 0;
     //Open "lab-37-data-3.txt" by using ifstream
     string filename = "lab-37-data-3.txt";
     ifstream data(filename);
@@ -30,8 +30,18 @@ int main()
             hash_table[ind].push_back(dataLine);
         }
 
-        //Print the total sum
-        cout << "Total sum of data: " << totalSum << endl;
+        //Print the first 100 elements
+        if (count < 100)
+        {
+            for (auto& i : hash_table)
+            {
+                cout << "Index " << i.first << ": ";
+                for (const auto j : i.second)
+                    cout << j << " ";
+                cout << endl;
+                count++;
+            }
+        }
     }
     else //Otherwise print an error message
     {
