@@ -69,11 +69,25 @@ int main()
             switch (choice)
             {
                 case 1: //Search
-                
+                {
                     cout << "Which key would you like to search up?\nChoice --> ";
                     getline(cin, str);
 
+                    int ind = gen_hash_index(str);
+                    auto it = hash_table.find(ind);
+
+                    if (it != hash_table.end())
+                    {
+                        for (const auto& key : it->second)
+                        {
+                            if (key == str)
+                                cout << "Found key " << str << " at hash value " << ind << "." << endl;
+                        }
+                    }
+                    else
+                        cout << "Key " << str << " not found." << endl;
                     break;
+                }
             }
         }
     }
