@@ -48,6 +48,16 @@ int main()
             //Leave some extra space
             cout << endl;
         }
+
+        //Set up the menu
+        int choice = 0;
+        while (choice != 5)
+        {
+            cout << "[1] Search key\n[2] Add key\n[3] Remove key\n[4] Modify key\n[5] Exit" << endl;
+            cout << "Choice --> ";
+            cin >> choice;
+            cin.ignore(1000, 10);
+        }
     }
     else //Otherwise print an error message
     {
