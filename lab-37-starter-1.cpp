@@ -35,10 +35,11 @@ int main()
         data.close();
 
         //Print the first 100 elements
+        cout << "Printing the first 100 elements..." << endl << endl;
         for (const auto& i : hash_table)
         {
             //If the count is bigger than 100, quit the loop
-            if (++count >= 100) break;
+            if (++count > 100) break;
             //Print the index by using i.first
             cout << "Index " << i.first << ": ";
             //Also print the contents by using i.second and a for loop
