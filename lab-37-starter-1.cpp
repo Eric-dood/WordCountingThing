@@ -47,6 +47,9 @@ int main()
     //If the choice isn't equal to 5, loop as usual
     while (choice != 6)
     {
+        //Reset the count variable
+        count = 0;
+        
         //Print the menu
         cout << "[1] Print first 100 entries\n[2] Search key\n[3] Add key";
         cout << "\n[4] Remove key\n[5] Modify key\n[6] Exit" << endl;
@@ -88,7 +91,7 @@ int main()
                 if (it != hash_table.end())
                 {
                     //Another loop to go through the hash table's elements.
-                    for (const auto & key: it -> second)
+                    for (const auto& key : it->second)
                     {
                         //If the same key is found, print a message that it has been found.
                         if (key == str)
@@ -110,6 +113,38 @@ int main()
                 hash_table[ind].push_back(str);
                 //Print a message
                 cout << "Added " << str << " to " << ind << "." << endl;
+                break;
+            }
+
+            case 4: //Remove
+            {
+                //Ask the user to remove the value
+                cout << "Which key would you like to remove?\nChoice --> ";
+                getline(cin, str);
+
+                //Use .find() to find the hash table value
+                int ind = gen_hash_index(str);
+                auto it = hash_table.find(ind);
+
+                //Go through the whole hash table to find the value
+                if (it != hash_table.end())
+                {
+                    //Another loop to go through the hash table's elements.
+                    for (const auto& key : it->second)
+                    {
+                        //If the same key is found, print a message that it has been found.
+                        if (key == str)
+                        {
+                            it.erase(key);
+                            //If the entire key is empty, remove the key entirely.
+                            if (key.empty()) hash_table.erase(it);
+                            cout << "Key " << key << " deleted from index " << ind << "." << endl;
+                        }
+                    }
+                }
+                else //Otherwise print a message that it has not been found.
+                    cout << "Key " << str << " not found." << endl;
+                break;
             }
         }
     }
