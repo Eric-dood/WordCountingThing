@@ -17,7 +17,7 @@ int main()
     string dataLine;
     int count = 0;
     //Open "lab-37-data-3.txt" by using ifstream
-    string filename = "lab-37-data-3.txt";
+    string filename = "lab-37-data-4.txt";
     ifstream data(filename);
     
     //Check if the data exists
@@ -129,16 +129,21 @@ int main()
                 //Go through the whole hash table to find the value
                 if (it != hash_table.end())
                 {
-                    //Another loop to go through the hash table's elements.
-                    for (const auto& key : it->second)
+                    auto& key = it->second;
+                    //Go through the entire list to find the element
+                    for (auto list = key.begin(); list != key.end(); list++)
                     {
                         //If the same key is found, print a message that it has been found.
-                        if (key == str)
+                        if (*list == str)
                         {
-                            it.erase(key);
+                            key.erase(list);
                             //If the entire key is empty, remove the key entirely.
-                            if (key.empty()) hash_table.erase(it);
-                            cout << "Key " << key << " deleted from index " << ind << "." << endl;
+                            if (key.empty())
+                                hash_table.erase(it);
+                            //Print the message for confirmation
+                            cout << "Key " << str << " deleted from index " << ind << "." << endl;
+                            //Use break to exit out of the loop
+                            break;
                         }
                     }
                 }
