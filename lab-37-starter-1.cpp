@@ -41,9 +41,11 @@ int main()
     int choice = 0;
     string str;
     //Print a welcoming message
-    cout << endl;
-    for (int i = 0; i < 30; i++) cout << "-";
+    cout << endl; //Leave extra space
+    for (int i = 0; i < 30; i++) cout << "-"; //Print barrier
     cout << endl << "Welcome to the Hash Table Project by Eric!" << endl;
+    for (int i = 0; i < 30; i++) cout << "-"; //Print second barrier
+    cout << endl; //Leave extra space
     //If the choice isn't equal to 5, loop as usual
     while (choice != 6)
     {
@@ -195,6 +197,11 @@ int main()
                     cout << "Key " << str << " not found." << endl;
                 break;
             }
+
+            case 6: //Exit
+                //If exiting, print out a goodbye message
+                cout << endl << "Hope you had fun!" << endl;
+                break;
         }
     }
 
