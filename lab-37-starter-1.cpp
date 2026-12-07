@@ -151,6 +151,50 @@ int main()
                     cout << "Key " << str << " not found." << endl;
                 break;
             }
+
+            case 5: //Modify
+            {
+                //Ask the user to remove the value
+                cout << "Which key would you like to modify?\nChoice --> ";
+                getline(cin, str);
+
+                //Use .find() to find the hash table value
+                int ind = gen_hash_index(str);
+                auto it = hash_table.find(ind);
+
+                //Go through the whole hash table to find the value
+                if (it != hash_table.end())
+                {
+                    auto& key = it->second;
+                    //Go through the entire list to find the element
+                    for (auto list = key.begin(); list != key.end(); list++)
+                    {
+                        //If the same key is found, print a message that it has been found.
+                        if (*list == str)
+                        {
+                            key.erase(list);
+                            //If the entire key is empty, remove the key entirely.
+                            if (key.empty())
+                                hash_table.erase(it);
+                            
+                            //Ask the user to enter the key
+                            cout << "Enter your modified key of choice --> ";
+                            //Define str2
+                            string str2;
+                            getline(cin, str2);
+                            //Define the hash table index and add it to the table
+                            int ind = gen_hash_index(str2);
+                            hash_table[ind].push_back(str2);
+                            //Print a message
+                            cout << "Added " << str << " to " << str2 << " relocated at index " << ind << "." << endl;
+                            break;
+                        }
+                    }
+                }
+                else //Otherwise print a message that it has not been found.
+                    cout << "Key " << str << " not found." << endl;
+                break;
+            }
         }
     }
 
