@@ -33,68 +33,85 @@ int main()
         
         //Close the file
         data.close();
-
-        //Print the first 100 elements
-        cout << "Printing the first 100 elements..." << endl << endl;
-        for (const auto& i : hash_table)
-        {
-            //If the count is bigger than 100, quit the loop
-            if (++count > 100) break;
-            //Print the index by using i.first
-            cout << "Index " << i.first << ": ";
-            //Also print the contents by using i.second and a for loop
-            for (const auto& j : i.second)
-                cout << j << " ";
-            //Leave some extra space
-            cout << endl;
-        }
-
-        //Set up the menu
-        int choice = 0;
-        string str;
-        //Print a welcoming message
-        cout << endl;
-        for (int i = 0; i < 30; i++) cout << "-";
-        cout << endl << "Welcome to the Hash Table Project by Eric!" << endl;
-        //If the choice isn't equal to 5, loop as usual
-        while (choice != 5)
-        {
-            //Print the menu
-            cout << "[1] Search key\n[2] Add key\n[3] Remove key\n[4] Modify key\n[5] Exit" << endl;
-            cout << "Choice --> ";
-            cin >> choice;
-            cin.ignore(1000, 10);
-
-            //Start the switch statements; that's where the choices will take into effect
-            switch (choice)
-            {
-                case 1: //Search
-                {
-                    cout << "Which key would you like to search up?\nChoice --> ";
-                    getline(cin, str);
-
-                    int ind = gen_hash_index(str);
-                    auto it = hash_table.find(ind);
-
-                    if (it != hash_table.end())
-                    {
-                        for (const auto& key : it->second)
-                        {
-                            if (key == str)
-                                cout << "Found key " << str << " at hash value " << ind << "." << endl;
-                        }
-                    }
-                    else
-                        cout << "Key " << str << " not found." << endl;
-                    break;
-                }
-            }
-        }
     }
     else //Otherwise print an error message
+        cout << "ERROR: File " << filename << " not found! Resorting to empty values." << endl;
+
+    //Set up the menu
+    int choice = 0;
+    string str;
+    //Print a welcoming message
+    cout << endl;
+    for (int i = 0; i < 30; i++) cout << "-";
+    cout << endl << "Welcome to the Hash Table Project by Eric!" << endl;
+    //If the choice isn't equal to 5, loop as usual
+    while (choice != 6)
     {
-        cout << "ERROR: File " << filename << " not found!" << endl;
-        return 1;
+        //Print the menu
+        cout << "[1] Print first 100 entries\n[2] Search key\n[3] Add key";
+        cout << "\n[4] Remove key\n[5] Modify key\n[6] Exit" << endl;
+        cout << "Choice --> ";
+        cin >> choice;
+        cin.ignore(1000, 10);
+
+        //Start the switch statements; that's where the choices will take into effect
+        switch (choice)
+        {
+            case 1: //Print entries
+            {
+                //Print the first 100 elements
+                cout << "Printing the first 100 elements..." << endl << endl;
+                for (const auto & i: hash_table) {
+                    //If the count is bigger than 100, quit the loop
+                    if (++count > 100) break;
+                    //Print the index by using i.first
+                    cout << "Index " << i.first << ": ";
+                    //Also print the contents by using i.second and a for loop
+                    for (const auto & j: i.second)
+                        cout << j << " ";
+                    //Leave some extra space
+                    cout << endl;
+                }
+                break;
+            }
+            case 2: //Search
+            {
+                //Ask the user to search up the value
+                cout << "Which key would you like to search up?\nChoice --> ";
+                getline(cin, str);
+
+                //Use .find() to find the hash table value
+                int ind = gen_hash_index(str);
+                auto it = hash_table.find(ind);
+
+                //Go through the whole hash table to find the value
+                if (it != hash_table.end())
+                {
+                    //Another loop to go through the hash table's elements.
+                    for (const auto & key: it -> second)
+                    {
+                        //If the same key is found, print a message that it has been found.
+                        if (key == str)
+                            cout << "Found key " << str << " at hash value " << ind << "." << endl;
+                    }
+                }
+                else //Otherwise print a message that it has not been found.
+                    cout << "Key " << str << " not found." << endl;
+                break;
+            }
+
+            case 3: //Add
+            {
+                //Ask the user to enter the key
+                cout << "Enter your key of choice --> ";
+                getline(cin, str);
+                //Define the hash table index and add it to the table
+                int ind = gen_hash_index(str);
+                hash_table[ind].push_back(str);
+                //Print a message
+                cout << "Added " << str << " to " << ind << "." << endl;
+            }
+        }
     }
 
     return 0;
