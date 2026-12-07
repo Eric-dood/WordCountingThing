@@ -51,12 +51,30 @@ int main()
 
         //Set up the menu
         int choice = 0;
+        string str;
+        //Print a welcoming message
+        cout << endl;
+        for (int i = 0; i < 30; i++) cout << "-";
+        cout << endl << "Welcome to the Hash Table Project by Eric!" << endl;
+        //If the choice isn't equal to 5, loop as usual
         while (choice != 5)
         {
+            //Print the menu
             cout << "[1] Search key\n[2] Add key\n[3] Remove key\n[4] Modify key\n[5] Exit" << endl;
             cout << "Choice --> ";
             cin >> choice;
             cin.ignore(1000, 10);
+
+            //Start the switch statements; that's where the choices will take into effect
+            switch (choice)
+            {
+                case 1: //Search
+                
+                    cout << "Which key would you like to search up?\nChoice --> ";
+                    getline(cin, str);
+
+                    break;
+            }
         }
     }
     else //Otherwise print an error message
